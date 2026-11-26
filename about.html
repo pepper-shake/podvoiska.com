@@ -10,9 +10,9 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400&family=Inter:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/project.css">
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/project.css?v=6">
   <!-- Google Analytics (production only) -->
   <script>
     if (location.hostname.endsWith('podvoiska.com')) {
@@ -31,19 +31,44 @@
   <header class="site-header project__top">
     <a class="brand" href="index.html">
       <span class="brand__name">Anna Podvoiska</span>
-      <span class="brand__role">Product Designer</span>
+      <span class="brand__role">Designer</span>
     </a>
     <a class="project__close" href="index.html" aria-label="Close and go back to the home page">
       <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M28.593 15.993a1 1 0 0 1 1.414 1.414l-5.593 5.593 5.593 5.593a1 1 0 0 1-1.414 1.414L23 24.414l-5.593 5.593a1 1 0 0 1-1.414-1.414L21.586 23l-5.593-5.593a1 1 0 0 1 1.414-1.414L23 21.586l5.593-5.593Z"/></svg>
     </a>
   </header>
 
-  <header class="project__head">
-    <h1 class="project__title">About</h1>
-    <p class="project__meta"><span>2013-2026</span></p>
-  </header>
+  <main class="project__body about">
+    <h1 class="visually-hidden">About</h1>
+    <!-- Figma: Concepts / About (2675:1356) -->
+    <ol class="about__jobs" aria-label="Experience">
+      <li>
+        <span class="about__company">Neurons Lab</span>
+        <span class="about__role">Founding Product Designer</span>
+        <span class="about__years">2026 – Present</span>
+      </li>
+      <li>
+        <span class="about__company">Nodera</span>
+        <span class="about__role">Lead Product Designer (Growth)</span><span class="about__role">Founding Product Designer</span>
+        <span class="about__years">2024 – 2026</span>
+      </li>
+      <li>
+        <span class="about__company">Let’s Enhance | Claid.ai</span>
+        <span class="about__role">Founding Product Designer</span>
+        <span class="about__years">2021 – 2024</span>
+      </li>
+      <li>
+        <span class="about__company">Genesis</span>
+        <span class="about__role">Founding Product Designer</span>
+        <span class="about__years">2020 – 2021</span>
+      </li>
+      <li>
+        <span class="about__company">Deloitte – TrueView</span>
+        <span class="about__role">Senior Product Designer</span>
+        <span class="about__years">2019 – 2020</span>
+      </li>
+    </ol>
 
-  <main class="project__body">
     <figure class="project__panel">
       <img src="assets/about/anna.jpg" width="1932" height="1056" alt="Anna Podvoiska in a pink sweater outside a café window in Amsterdam">
     </figure>
@@ -55,6 +80,21 @@
       <p>Since 2023, I’ve been especially interested in AI and have been designing generative AI products alongside my broader product design work.</p>
       <p>I still like making things — I just use a different set of tools now.</p>
     </section>
+
+    <div class="about__more">
+      <ul class="intro__skills">
+        <li><b>Product:</b> Discovery • MVP • Onboarding • Activation • Conversion funnels • Retention • A/B testing</li>
+        <li><b>Design:</b> UX/UI • Web &amp; Mobile • Design systems • Prototyping • Illustration systems</li>
+        <li><b>Tools:</b> Figma • Lovable • V0 • Claude Code • Amplitude • Mixpanel • Hotjar • Maze • Prolific</li>
+      </ul>
+      <div class="intro__contacts">
+        <a href="mailto:anna.podvoiska@gmail.com">anna.podvoiska@gmail.com</a>
+        <span class="intro__links">
+          <a href="https://www.linkedin.com/in/podvoiska/" target="_blank" rel="noopener">Linkedin</a>
+          <a href="https://medium.com/@podvoiska" target="_blank" rel="noopener">Medium</a>
+        </span>
+      </div>
+    </div>
   </main>
 
   <script>
@@ -63,6 +103,6 @@
       if (e.key === 'Escape') location.href = 'index.html';
     });
   </script>
-  <script src="js/site.js"></script>
+  <script src="js/site.js?v=6"></script>
 </body>
 </html>

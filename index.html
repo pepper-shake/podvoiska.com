@@ -10,9 +10,9 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400&family=Inter:wght@400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/study-assistant.css">
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=Inter:wght@400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/study-assistant.css?v=6">
   <!-- Google Analytics (production only) -->
   <script>
     if (location.hostname.endsWith('podvoiska.com')) {
@@ -27,27 +27,42 @@
     }
   </script>
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html">
-      <span class="brand__name">Anna Podvoiska</span>
-      <span class="brand__role">Product Designer</span>
-    </a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="about.html">About</a>
-      <a href="https://www.linkedin.com/in/podvoiska/" target="_blank" rel="noopener">Linkedin</a>
-    </nav>
-  </header>
+<body class="home">
+  <!-- Figma: Concepts / Desktop - 1 (2675:1185). Left column stays in place while the cards scroll. -->
+  <aside class="intro">
+    <div class="intro__top">
+      <a class="intro__brand" href="index.html">
+        <span class="intro__name">Anna Podvoiska</span>
+        <span class="intro__role">Designer</span>
+      </a>
+      <nav class="intro__nav" aria-label="Main">
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+    <div class="intro__bottom">
+      <ul class="intro__skills">
+        <li><b>Product:</b> Discovery • MVP • Onboarding • Activation • Conversion funnels • Retention • A/B testing</li>
+        <li><b>Design:</b> UX/UI • Web &amp; Mobile • Design systems • Prototyping • Illustration systems</li>
+        <li><b>Tools:</b> Figma • Lovable • V0 • Claude Code • Amplitude • Mixpanel • Hotjar • Maze • Prolific</li>
+      </ul>
+      <div class="intro__contacts">
+        <a href="mailto:anna.podvoiska@gmail.com">anna.podvoiska@gmail.com</a>
+        <span class="intro__links">
+          <a href="https://www.linkedin.com/in/podvoiska/" target="_blank" rel="noopener">Linkedin</a>
+          <a href="https://medium.com/@podvoiska" target="_blank" rel="noopener">Medium</a>
+        </span>
+      </div>
+    </div>
+  </aside>
 
   <main class="grid">
-    <!-- Row 1 -->
-    <a class="card card--visual" href="https://www.cloudberry.kids" target="_blank" rel="noopener">
+    <a class="card card--visual card--study" href="projects/study-assistant.html">
       <div class="card__head">
-        <h2 class="card__title">Personal kids stories<svg class="card__arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M23 20.333V9H11.667M22.667 9.333 9 23"/></svg></h2>
-        <p class="card__meta"><span>Cloudberry</span></p>
+        <h2 class="card__title">Study assistant<svg class="card__arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M23 20.333V9H11.667M22.667 9.333 9 23"/></svg></h2>
+        <p class="card__meta"><span>Nodera Group</span></p>
       </div>
-      <div class="card__frame" style="background: #f2dbf7">
-        <img class="card__media" src="assets/home/card-kids-stories.jpg?v=2" alt="Cloudberry app: a story with chapters, the home library and the audio player">
+      <div class="card__frame">
+        <div class="sa" data-study-assistant aria-label="AI writing editor switching between light and dark theme" role="img"></div>
       </div>
     </a>
 
@@ -59,34 +74,17 @@
       <p class="card__meta"><span>Side project</span></p>
     </a>
 
-    <a class="card card--visual card--study" href="projects/study-assistant.html">
-      <div class="card__head">
-        <h2 class="card__title">Study assistant</h2>
-        <p class="card__meta"><span>Nodera Group</span></p>
-      </div>
-      <div class="card__frame">
-        <div class="sa" data-study-assistant aria-label="AI writing editor switching between light and dark theme" role="img"></div>
-      </div>
-    </a>
-
-    <!-- Row 2 -->
-    <a class="card card--text" href="projects/gen-ai-illustrations.html">
-      <div class="card__marquee" aria-hidden="true">
-        <div class="card__marquee-track">
-          <img src="assets/home/card-genai-icons.png" alt="">
-          <img src="assets/home/card-genai-icons.png" alt="">
-        </div>
-      </div>
+    <a class="card card--text" href="https://medium.com/design-bootcamp/improving-user-engagement-in-gen-ai-product-case-study-e398e9978664?sharedUserId=podvoiska" target="_blank" rel="noopener">
       <div class="card__body">
-        <h2 class="card__title">Gen AI Illustrations</h2>
-        <p class="card__desc">I created a unique illustration style for a children’s digital product, designed to feel warm, playful, and full of personality.</p>
+        <h2 class="card__title">Improving user engagement<svg class="card__arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M23 20.333V9H11.667M22.667 9.333 9 23"/></svg></h2>
+        <p class="card__desc">The big challenge was to create an interface for a product in a completely new category</p>
       </div>
-      <p class="card__meta"><span>Side project</span></p>
+      <p class="card__meta"><span>Case Study</span></p>
     </a>
 
     <a class="card card--visual" href="projects/ai-photo-studio.html">
       <div class="card__head">
-        <h2 class="card__title">AI photo studio</h2>
+        <h2 class="card__title">AI photo studio<svg class="card__arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M23 20.333V9H11.667M22.667 9.333 9 23"/></svg></h2>
         <p class="card__meta"><span>Claid.ai</span></p>
       </div>
       <div class="card__frame">
@@ -94,30 +92,14 @@
       </div>
     </a>
 
-    <a class="card card--text" href="https://www.udemy.com/course/from-prompt-to-photorealism-midjourney-image-creation-guide/" target="_blank" rel="noopener">
-      <div class="card__body">
-        <h2 class="card__title">Image creation guide<svg class="card__arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M23 20.333V9H11.667M22.667 9.333 9 23"/></svg></h2>
-        <p class="card__desc">A short Udemy course exploring Midjourney’s tools and techniques to transform prompts into high-quality, photorealistic AI-generated images</p>
-      </div>
-      <p class="card__meta"><span>Online course</span></p>
-    </a>
-
-    <!-- Row 3 -->
-    <a class="card card--visual" href="projects/api-playground.html">
+    <a class="card card--visual" href="https://www.cloudberry.kids" target="_blank" rel="noopener">
       <div class="card__head">
-        <h2 class="card__title">API playground</h2>
-        <p class="card__meta"><span>Claid.ai</span></p>
+        <h2 class="card__title">Personal kids stories<svg class="card__arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M23 20.333V9H11.667M22.667 9.333 9 23"/></svg></h2>
+        <p class="card__meta"><span>Cloudberry</span></p>
       </div>
       <div class="card__frame">
-        <div class="ba" role="img" aria-label="Claid API playground: a pixelated palm tree photo becomes sharp as the before/after divider moves">
-          <img class="ba__base" src="assets/home/claid-playground/base.jpg" alt="">
-          <div class="ba__photo">
-            <img src="assets/home/claid-playground/after.jpg" alt="">
-            <img class="ba__before" src="assets/home/claid-playground/before.png" alt="">
-            <span class="ba__line"></span>
-            <span class="ba__handle"></span>
-          </div>
-          <img class="ba__btn" src="assets/home/claid-playground/base.jpg" alt="">
+        <div class="thumb">
+          <img class="thumb__kids" src="assets/home/card-kids-app.png" alt="Cloudberry app: the story “The moon and the little star that fell from the sky”">
         </div>
       </div>
     </a>
@@ -130,22 +112,72 @@
       <p class="card__meta"><span>Article</span></p>
     </a>
 
+    <a class="card card--visual" href="projects/api-playground.html">
+      <div class="card__head">
+        <h2 class="card__title">API playground<svg class="card__arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M23 20.333V9H11.667M22.667 9.333 9 23"/></svg></h2>
+        <p class="card__meta"><span>Claid.ai</span></p>
+      </div>
+      <div class="card__frame">
+        <div class="thumb">
+          <img class="thumb__fill" src="assets/home/card-api-playground.jpg" alt="Claid API playground: settings, a before/after palm tree photo and the JSON request">
+        </div>
+      </div>
+    </a>
+
+    <a class="card card--visual" href="projects/gen-ai-illustrations.html">
+      <div class="card__head">
+        <h2 class="card__title">Gen AI Illustrations<svg class="card__arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M23 20.333V9H11.667M22.667 9.333 9 23"/></svg></h2>
+        <p class="card__meta"><span>Side project</span></p>
+      </div>
+      <div class="card__frame">
+        <!-- Figma 2675:1215: six icons ~200px apart; three copies of the row slide left in a loop -->
+        <div class="thumb genai" role="img" aria-label="Illustrated icons: a key, a shield, a sticker, a child profile, a padlock and a star">
+          <div class="genai__track">
+            <div class="genai__set">
+              <img src="assets/home/genai/shield.png" alt="" style="--x:282;--y:97;--s:219">
+              <img src="assets/home/genai/padlock.png" alt="" style="--x:1062;--y:56;--s:296">
+              <img src="assets/home/genai/star.png" alt="" style="--x:882;--y:69;--s:247">
+              <img src="assets/home/genai/key.png" alt="" style="--x:60;--y:82;--s:244">
+              <img src="assets/home/genai/sticker.png" alt="" style="--x:476;--y:74;--s:245">
+              <img src="assets/home/genai/child.png" alt="" style="--x:673;--y:65;--s:245">
+            </div>
+            <div class="genai__set" aria-hidden="true">
+              <img src="assets/home/genai/shield.png" alt="" style="--x:282;--y:97;--s:219">
+              <img src="assets/home/genai/padlock.png" alt="" style="--x:1062;--y:56;--s:296">
+              <img src="assets/home/genai/star.png" alt="" style="--x:882;--y:69;--s:247">
+              <img src="assets/home/genai/key.png" alt="" style="--x:60;--y:82;--s:244">
+              <img src="assets/home/genai/sticker.png" alt="" style="--x:476;--y:74;--s:245">
+              <img src="assets/home/genai/child.png" alt="" style="--x:673;--y:65;--s:245">
+            </div>
+            <div class="genai__set" aria-hidden="true">
+              <img src="assets/home/genai/shield.png" alt="" style="--x:282;--y:97;--s:219">
+              <img src="assets/home/genai/padlock.png" alt="" style="--x:1062;--y:56;--s:296">
+              <img src="assets/home/genai/star.png" alt="" style="--x:882;--y:69;--s:247">
+              <img src="assets/home/genai/key.png" alt="" style="--x:60;--y:82;--s:244">
+              <img src="assets/home/genai/sticker.png" alt="" style="--x:476;--y:74;--s:245">
+              <img src="assets/home/genai/child.png" alt="" style="--x:673;--y:65;--s:245">
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>
+
     <a class="card card--visual" href="projects/e-commerce.html">
       <div class="card__head">
-        <h2 class="card__title">E-commerce</h2>
+        <h2 class="card__title">E-commerce<svg class="card__arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M23 20.333V9H11.667M22.667 9.333 9 23"/></svg></h2>
       </div>
       <div class="card__frame">
         <img class="card__media" src="assets/home/card-shop.jpg" alt="Best-selling products section of an online shop">
       </div>
     </a>
 
-    <!-- Row 4 -->
-    <a class="card card--text" href="https://medium.com/design-bootcamp/improving-user-engagement-in-gen-ai-product-case-study-e398e9978664?sharedUserId=podvoiska" target="_blank" rel="noopener">
+    <!-- Not in the Figma home (2675:1185), kept at the end so the grid stays even -->
+    <a class="card card--text" href="https://www.udemy.com/course/from-prompt-to-photorealism-midjourney-image-creation-guide/" target="_blank" rel="noopener">
       <div class="card__body">
-        <h2 class="card__title">Improving user engagement<svg class="card__arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M23 20.333V9H11.667M22.667 9.333 9 23"/></svg></h2>
-        <p class="card__desc">The big challenge was to create an interface for a product in a completely new category</p>
+        <h2 class="card__title">Image creation guide<svg class="card__arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M23 20.333V9H11.667M22.667 9.333 9 23"/></svg></h2>
+        <p class="card__desc">A short Udemy course exploring Midjourney’s tools and techniques to transform prompts into high-quality, photorealistic AI-generated images</p>
       </div>
-      <p class="card__meta"><span>Case Study</span></p>
+      <p class="card__meta"><span>Online course</span></p>
     </a>
 
     <!-- Hidden for now (Anna, 2026-10-14): Accounting software and the "Text" placeholder card.
@@ -185,6 +217,6 @@
     });
   </script>
 
-  <script src="js/site.js"></script>
+  <script src="js/site.js?v=6"></script>
 </body>
 </html>

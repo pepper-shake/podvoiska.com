@@ -24,7 +24,11 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%; /* no mobile font boosting: text stays the size the CSS says */
+  overflow-x: clip;       /* nothing may widen the page on phones (clip keeps the sticky left column working) */
+}
 body {
   background: var(--bg);
   color: var(--ink);
@@ -58,15 +62,18 @@ img { display: block; max-width: 100%; }
   pointer-events: none;
 }
 .brand { display: flex; flex-direction: column; gap: 8px; }
+/* same type as the home page's left column (.intro__name / .intro__role) */
 .brand__name {
-  font-size: 31px;
+  font-weight: 600;
+  font-size: 41px;
   line-height: .92;
   letter-spacing: -.01em;
 }
 .brand__role {
-  font-family: var(--font-body);
-  font-size: 20px;
-  line-height: 1.55;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 31px;
+  letter-spacing: .03em;
   color: var(--ink-soft);
 }
 .site-nav { display: flex; gap: 16px; }
@@ -147,64 +154,6 @@ img { display: block; max-width: 100%; }
 .card--visual:is(:hover, :focus-visible) .card__arrow { transform: translate(4px, -4px); }
 .card--visual:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* ---------- before/after card (API playground) ----------
-   Figma: Concepts / claidai-03 (2569:41016). A square 1630×1630 composition, cover-fitted to the frame.
-   The photo window loops a divider between a pixelated "before" and the sharp "after". */
-@property --ba-x {
-  syntax: '<percentage>';
-  inherits: true;
-  initial-value: 36%;
-}
-.card__frame:has(.ba) { container-type: size; background: #f3f5f9; }
-.ba {
-  position: absolute;
-  left: 50%; top: 50%;
-  width: max(100cqw, 100cqh);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  container-type: inline-size;
-  animation: ba-sweep 7s infinite;
-}
-@keyframes ba-sweep {
-  0%   { --ba-x: 36%; animation-timing-function: linear; }
-  8%   { --ba-x: 36%; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
-  34%  { --ba-x: 84%; animation-timing-function: linear; }
-  44%  { --ba-x: 84%; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
-  74%  { --ba-x: 16%; animation-timing-function: linear; }
-  82%  { --ba-x: 16%; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
-  100% { --ba-x: 36%; }
-}
-.ba__base, .ba__btn { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* positions are % of the 1630px Figma frame */
-.ba__photo {
-  position: absolute;
-  left: 37.75%; top: 18.21%;
-  width: 49.82%; height: 33.26%;
-  overflow: hidden;
-}
-.ba__photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ba__before { clip-path: inset(0 calc(100% - var(--ba-x)) 0 0); }
-.ba__line {
-  position: absolute;
-  top: 0; bottom: 0;
-  left: var(--ba-x);
-  width: max(1px, .12cqw);
-  background: #fff;
-  transform: translateX(-50%);
-}
-.ba__handle {
-  position: absolute;
-  top: 48.8%;
-  left: var(--ba-x);
-  width: 3.1cqw;
-  aspect-ratio: 1;
-  border: max(1.5px, .27cqw) solid #fff;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-/* the semi-transparent Download button sits over the photo, so keep a copy of it on top */
-.ba__btn { clip-path: inset(18.93% 9.5% 78.64% 82.96% round .55cqw); }
-
 /* ---------- text card ---------- */
 .card--text {
   background: var(--card);
@@ -256,29 +205,6 @@ img { display: block; max-width: 100%; }
 }
 .card--text:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* ---------- Gen AI Illustrations card: sliding illustrations above the text (Figma: Concepts / Section 1, 2573:41213) ---------- */
-/* icons row: 938×218 in a 430 card, sits 6px above the card's top edge */
-.card__marquee {
-  position: absolute;
-  left: 0; right: 0;
-  top: -1.4%;
-  height: 50.5%; /* 218 / 432 */
-  overflow: hidden;
-  pointer-events: none;
-}
-.card__marquee-track {
-  display: flex;
-  height: 100%;
-  width: max-content;
-  animation: card-marquee 34s linear infinite;
-}
-.card__marquee-track img { height: 100%; width: auto; max-width: none; }
-/* two identical tiles side by side; moving by one tile width loops seamlessly */
-@keyframes card-marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
 /* ---------- reveal on scroll (js/site.js), like the Framer site ---------- */
 .js :is(.grid > .card, .project__head, .project__body > *) {
   opacity: 0;
@@ -314,24 +240,235 @@ img { display: block; max-width: 100%; }
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
-  .card__marquee { height: 36%; } /* text wraps more on narrower cards, keep the icons clear of the title */
   .card__title { font-size: 28px; }
 }
 @media (max-width: 640px) {
   body { padding-top: 28px; padding-bottom: 64px; }
   .site-header { --header-top: 28px; margin-bottom: 40px; }
-  .brand__name { font-size: 26px; }
-  .brand__role { font-size: 17px; }
+  .brand__name { font-size: 32px; }
+  .brand__role { font-size: 20px; line-height: 26px; }
   .site-nav a { font-size: 16px; }
   .grid { grid-template-columns: 1fr; gap: 16px; }
   .card--text { padding: 24px; gap: 32px; }
   .card__meta { font-size: 17px; }
 }
 
+/* ==========================================================================
+   Home: light, two columns (Figma: Concepts / Desktop - 1, 2675:1185)
+   The left column (name, About, skills, contacts) stays put; the cards scroll.
+   ========================================================================== */
+.home {
+  --bg: #fbfbfb;
+  --card: #f5f5f5;
+  --card-hover: #efefee;
+  --ink: #34312d;
+  --ink-soft: #868686;
+  --ink-muted: #34312d;
+  --intro-w: 450px;
+  --pad: 32px;
+  display: grid;
+  grid-template-columns: minmax(300px, var(--intro-w)) minmax(0, 1fr);
+  column-gap: 42px;
+  align-items: start;
+  padding: var(--pad);
+}
+
+.intro {
+  position: sticky;
+  top: var(--pad);
+  z-index: 5; /* sharp in front of the top and bottom blur */
+  height: calc(100vh - 2 * var(--pad));
+  height: calc(100dvh - 2 * var(--pad));
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+.intro__brand { display: flex; flex-direction: column; gap: 8px; }
+.intro__name {
+  font-weight: 600;
+  font-size: 41px;
+  line-height: .92;
+  letter-spacing: -.01em;
+}
+.intro__role {
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 31px;
+  letter-spacing: .03em;
+  color: var(--ink-soft);
+}
+.intro__nav { margin-top: 32px; display: flex; gap: 16px; }
+.intro a { transition: opacity .2s; }
+.intro a:hover { opacity: .6; }
+.intro__nav a,
+.intro__contacts {
+  font-size: 18px;
+  line-height: .92;
+  letter-spacing: -.01em;
+}
+.intro__nav a { font-weight: 600; }
+
+.intro__skills {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--ink-soft);
+}
+.intro__skills b { font-weight: 600; }
+.intro__contacts {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 57px;
+  max-width: 430px;
+}
+.intro__links { display: flex; gap: 16px; }
+
+.home .grid {
+  max-width: none;
+  margin: 0;
+  grid-template-columns: repeat(2, 1fr);
+}
+.home .card { container-type: inline-size; min-width: 0; }
+.home .card__frame { background: var(--card); }
+.home .card--visual .card__arrow,
+.home .card--text .card__arrow { stroke: var(--ink); }
+.home .card--visual:focus-visible,
+.home .card--text:focus-visible { outline-color: var(--ink); }
+
+/* a square, card-sized stage centred in the frame, so a composed thumbnail keeps its layout
+   while the frame shrinks into the bottom panel on hover */
+.thumb {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 100cqw;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  --u: calc(100cqw / 430); /* one Figma pixel of the 430px card */
+}
+.thumb__fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Kids app: the story card, 294px at 68/67 (Figma 2675:1209) */
+.thumb__kids {
+  position: absolute;
+  left: calc(68 * var(--u)); top: calc(67 * var(--u));
+  width: calc(294 * var(--u));
+  height: auto;
+  border-radius: calc(9 * var(--u));
+  box-shadow: 0 4px 26px 6px #dacfcf;
+}
+
+/* Gen AI: three copies of the icon row, sliding left by one row per loop.
+   Figma 2675:1215 order and spacing (padlock, key, shield, sticker, child, star, ~200px apart);
+   one row is 1206px so the padlock follows the star at the same spacing. */
+.genai__track {
+  position: absolute;
+  inset: 0;
+  animation: genai-slide 40s linear infinite;
+}
+.genai__set {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: calc(1206 * var(--u));
+}
+.genai__set:nth-child(2) { left: calc(1206 * var(--u)); }
+.genai__set:nth-child(3) { left: calc(2412 * var(--u)); }
+.genai__set img {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--s) * var(--u));
+  height: auto;
+  max-width: none;
+}
+@keyframes genai-slide {
+  from { transform: translateX(calc(-1206 * var(--u))); }
+  to   { transform: translateX(calc(-2412 * var(--u))); }
+}
+
+/* text cards: Figma meta is the same ink as the title */
+.home .card__meta { color: var(--ink); }
+
+@media (max-width: 1180px) {
+  .home { --intro-w: 340px; column-gap: 32px; }
+  .intro__name { font-size: 34px; }
+  .home .card__title { font-size: 28px; }
+}
+/* tablets and phones: the left column becomes the top of the page and scrolls with it */
+@media (max-width: 900px), (max-height: 560px) {
+  .home { display: block; }
+  .intro { position: relative; top: 0; height: auto; min-height: 0; margin-bottom: 48px; }
+}
+@media (max-width: 640px) {
+  .home { --pad: 20px; padding-bottom: 64px; }
+  .intro__name { font-size: 32px; }
+  .intro__role { font-size: 20px; line-height: 26px; }
+  .intro__skills { font-size: 15px; line-height: 24px; }
+  .home .grid { grid-template-columns: 1fr; }
+  .home .card__title { font-size: 28px; }
+}
+
+/* ==========================================================================
+   Motion (inspired by danielamuntyan.com, 2026-11-26)
+   ========================================================================== */
+
+/* 1. Page wipe: going to another page of the site, the new page rises in over the old one
+   with a soft edge (cross-document view transitions; browsers without them just navigate). */
+@view-transition { navigation: auto; }
+::view-transition { background-color: #f5f5f5; }
+::view-transition-group(root) { animation: none; }
+::view-transition-old(root) { animation: none; z-index: 1; }
+::view-transition-new(root) {
+  z-index: 2;
+  animation: page-wipe .55s cubic-bezier(.65, 0, .35, 1) both;
+  /* top third transparent, a soft middle third, bottom third solid; sliding the mask up reveals the page bottom-first */
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 33.333%, #000 66.667%, #000 100%);
+  mask-size: 100% 300%;
+  mask-repeat: no-repeat;
+}
+@keyframes page-wipe {
+  from { mask-position: 0 0; }
+  to   { mask-position: 0 100%; }
+}
+
+/* 2. Smooth (squircle) corners, like Figma's corner smoothing. A superellipse corner looks tighter
+   than a round one, so the radius grows a little to keep the same visual size. */
+@supports (corner-shape: squircle) {
+  :root { --radius: 26px; }
+  .card, .card__frame, .project__panel, .pages__item, .thumb__kids, .about__photo {
+    corner-shape: superellipse(1.6);
+  }
+  .card--visual:is(:hover, :focus-visible) .card__frame { border-radius: 21px 21px 0 0; }
+}
+
+/* 3. Springy hover (js/site.js): the card lifts and tilts toward the cursor, then wobbles back.
+   Once a card has finished its reveal it is "settled" and its transform belongs to the hover script. */
+.js .grid > .card.is-settled {
+  transition: background-color .35s var(--ease);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) { animation: none; mask-image: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-header, .top-blur { transition: none; }
   .card__frame, .card__head, .card__arrow, .card--text { transition: none; }
-  .ba { animation: none; }
-  .card__marquee-track { animation: none; }
+  .genai__track { animation: none; }
   .js :is(.grid > .card, .project__head, .project__body > *) { opacity: 1; transform: none; transition: none; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

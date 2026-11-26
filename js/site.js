@@ -9,12 +9,79 @@
   const io = new IntersectionObserver((entries) => {
     // things that appear together (e.g. a row of cards) come in one after another
     entries.filter((e) => e.isIntersecting).forEach((e, i) => {
-      e.target.style.setProperty('--dl', `${0.1 + i * 0.08}s`);
-      e.target.classList.add('is-in');
-      io.unobserve(e.target);
+      const el = e.target;
+      el.style.setProperty('--dl', `${0.1 + i * 0.08}s`);
+      el.classList.add('is-in');
+      io.unobserve(el);
+      // once the rise has finished, the springy hover may take over the card's transform
+      if (el.matches('.grid > .card')) {
+        const settle = () => el.classList.add('is-settled');
+        el.addEventListener('transitionend', (t) => { if (t.propertyName === 'transform') settle(); });
+        setTimeout(settle, 2000);
+      }
     });
   }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
   targets.forEach((el) => io.observe(el));
+
+  /* ---------- springy hover on home cards: lift + tilt toward the cursor, wobble back on leave ----------
+     Each value is a damped spring stepped every frame (stiffer while the pointer is on the card,
+     looser on the way back, so it overshoots a little and settles). Mouse/trackpad only. */
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const ON = { k: 260, c: 20 };   // following the cursor: quick, barely any overshoot
+  const OFF = { k: 140, c: 9 };   // letting go: softer, with a small wobble
+  const MAX_TILT = 6;             // degrees
+  const LIFT = 1.025;             // scale while hovered
+  const active = new Set();
+  let raf = 0, last = 0;
+
+  const spring = (v, target, { k, c }, dt) => {
+    for (let t = dt; t > 0; t -= 1 / 240) {
+      const h = Math.min(t, 1 / 240);
+      v.vel += ((target - v.pos) * k - v.vel * c) * h;
+      v.pos += v.vel * h;
+    }
+  };
+  const tick = (now) => {
+    const dt = Math.min((now - last) / 1000, 0.064);
+    last = now;
+    for (const s of active) {
+      const p = s.hover ? ON : OFF;
+      spring(s.rx, s.hover ? s.tx : 0, p, dt);
+      spring(s.ry, s.hover ? s.ty : 0, p, dt);
+      spring(s.sc, s.hover ? LIFT : 1, p, dt);
+      const resting = !s.hover && [s.rx, s.ry].every((v) => Math.abs(v.pos) < 0.02 && Math.abs(v.vel) < 0.05)
+        && Math.abs(s.sc.pos - 1) < 0.0005 && Math.abs(s.sc.vel) < 0.005;
+      if (resting) {
+        s.el.style.transform = '';
+        active.delete(s);
+      } else {
+        s.el.style.transform =
+          `perspective(1000px) rotateX(${s.rx.pos.toFixed(3)}deg) rotateY(${s.ry.pos.toFixed(3)}deg) scale(${s.sc.pos.toFixed(4)})`;
+      }
+    }
+    raf = active.size ? requestAnimationFrame(tick) : 0;
+  };
+  const wake = (s) => {
+    active.add(s);
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  };
+
+  document.querySelectorAll('.grid > .card').forEach((el) => {
+    const s = { el, hover: false, tx: 0, ty: 0,
+      rx: { pos: 0, vel: 0 }, ry: { pos: 0, vel: 0 }, sc: { pos: 1, vel: 0 } };
+    const aim = (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;  // -0.5 … 0.5
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      s.ty = x * 2 * MAX_TILT;   // cursor on the right → right edge comes toward you
+      s.tx = -y * 2 * MAX_TILT;  // cursor at the top → top edge comes toward you
+    };
+    const ok = (e) => fine.matches && !still.matches && e.pointerType !== 'touch' && el.classList.contains('is-settled');
+    el.addEventListener('pointerenter', (e) => { if (!ok(e)) return; s.hover = true; aim(e); wake(s); });
+    el.addEventListener('pointermove', (e) => { if (!ok(e) || !s.hover) return; aim(e); wake(s); });
+    el.addEventListener('pointerleave', () => { if (!s.hover) return; s.hover = false; wake(s); });
+  });
 
   /* ---------- progressive blur strips: 8 layers, each blurring twice as much and masked to its own band ---------- */
   // to = the edge where the blur is strongest ('bottom' or 'top')

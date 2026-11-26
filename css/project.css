@@ -4,28 +4,41 @@
    Uses the tokens from style.css
    ========================================================================== */
 
+/* light theme (Figma: Concepts / Gen AI Illustrations 2675:1286, About 2675:1356) */
 .project {
-  --muted-label: #958f83;
-  --text: #e0d8c9;
+  --bg: #f5f5f5;
+  --card: #fbfbfb;       /* carousel buttons */
+  --card-hover: #ffffff;
+  --ink: #34312d;
+  --ink-soft: #868686;
+  --muted-label: #868686;
+  --text: #34312d;
+  --close: #464441;
+  --close-hover: #34312d;
   --column: 966px;
+  /* the name sits 32px from the top left, exactly where it is on the home page */
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --page-max: none;
   position: relative;
+  padding-top: 32px;
   padding-bottom: 153px;
 }
+.project .site-header { --header-top: 32px; }
 
 /* ---------- close (right side of the shared header, like the nav on the home page) ---------- */
 .project__close {
   flex: none;
-  margin-top: calc((31px * .92 - 46px) / 2); /* centred on the name line (31px × .92 line height) */
+  margin-top: 0; /* top-aligned with the name, as in Figma */
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: var(--card);
+  background: var(--close);
   display: grid;
   place-items: center;
   transition: background-color .25s var(--ease);
 }
 .project__close svg { width: 46px; height: 46px; fill: #f1eee3; }
-.project__close:hover { background: var(--card-hover); }
+.project__close:hover { background: var(--close-hover); }
 .project__close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* ---------- title ---------- */
@@ -85,6 +98,27 @@
 /* About: one continuous story, regular weight, no gaps between paragraphs */
 .project__text--flow { gap: 0; font-weight: 400; }
 
+/* ---------- About (Figma 2675:1356): jobs row above the photo, skills and contacts below the story ---------- */
+.about__jobs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 47px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px 16px;
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--ink);
+}
+.about__jobs li { display: flex; flex-direction: column; gap: 2px; }
+.about__role { font-weight: 600; }
+.about__years { margin-top: 2px; color: var(--ink-soft); }
+.about__more { margin-top: 42px; display: flex; flex-direction: column; gap: 42px; }
+.about__more .intro__contacts { margin-top: 0; max-width: none; }
+.about a { transition: opacity .2s; }
+.about a:hover { opacity: .6; }
+
 /* ---------- carousel controls: ← progress → (added by js/pages.js) ---------- */
 .slider__controls {
   width: 358px;
@@ -125,13 +159,13 @@
   position: relative;
   flex: 1;
   height: 1px;
-  background: rgba(224, 216, 201, .2);
+  background: #fff; /* Figma divider */
   overflow: hidden;
 }
 .slider__progress {
   position: absolute;
   inset: 0 auto 0 0;
-  background: rgba(224, 216, 201, .7);
+  background: rgba(52, 49, 45, .45);
 }
 
 /* ---------- header: the same .site-header as the home page ---------- */
@@ -140,6 +174,7 @@
 /* the top blur (style.css) is taller here so it reaches below the pinned header */
 .project .top-blur { height: 150px; }
 .project__top + .project__head { margin-top: 82px; } /* title at 192 */
+.project__top + .about { margin-top: 82px; } /* About has no title: the jobs row starts at 192 */
 
 /* ---------- list & subheads ---------- */
 .project__list { margin: 0; padding-left: 30px; list-style: disc; }
@@ -151,7 +186,9 @@
 /* ---------- responsive ---------- */
 @media (max-width: 640px) {
   .project { padding-bottom: 64px; }
-  .project__close { margin-top: calc((26px * .92 - 40px) / 2); width: 40px; height: 40px; }
+  .project { padding-top: 20px; }
+  .project .site-header { --header-top: 20px; }
+  .project__close { width: 40px; height: 40px; }
   .project__close svg { width: 40px; height: 40px; }
   .project__head { margin-top: 72px; }
   .project__title { font-size: 32px; }
@@ -161,6 +198,9 @@
   .project__panel { margin-top: 24px; border-radius: 14px; }
   .project__panel + .project__text { margin-top: 24px; }
   .project__top + .project__head { margin-top: 48px; }
+  .project__top + .about { margin-top: 48px; }
+  .about__jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; margin-bottom: 32px; }
+  .about__more { margin-top: 32px; gap: 32px; }
   .project .top-blur { height: 120px; }
   .project__list { padding-left: 22px; }
   .slider__controls { margin-top: 20px; }
